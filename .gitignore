@@ -10,3 +10,15 @@ Thumbs.db
 *.swp
 .vscode/
 .idea/
+function-calling-e-tool-use/node_modules
+function-calling-e-tool-use/dist
+function-calling-e-tool-use/.env
+function-calling-e-tool-use/.env.*
+function-calling-e-tool-use/build/
+function-calling-e-tool-use/*.log
+function-calling-e-tool-use/.DS_Store
+function-calling-e-tool-use/Thumbs.db
+function-calling-e-tool-use/*.tmp
+function-calling-e-tool-use/*.swp
+function-calling-e-tool-use/.vscode/
+function-calling-e-tool-use/.idea/
