@@ -22,8 +22,8 @@ Kickoff do **OpsPilot** (copiloto de plantão do e-commerce fictício "Mercadinh
 ## Como rodar
 
 ```bash
-npm ci && cp .env.example .env   # OPENROUTER_API_KEY
-npm run arena -- --strategies react,plan-execute
-npm run bench
-npm test && npm run typecheck
+pnpm ci
+pnpm run arena -- --strategies react,plan-execute
+pnpm run bench
+pnpm test && pnpm run typecheck
 ```
