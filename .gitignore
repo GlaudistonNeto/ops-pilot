@@ -34,4 +34,16 @@ memoria-e-reflexao-em-agentes-autonomos/*.tmp
 memoria-e-reflexao-em-agentes-autonomos/*.swp
 memoria-e-reflexao-em-agentes-autonomos/.vscode/
 memoria-e-reflexao-em-agentes-autonomos/.idea/
+gerenciamento-de-contextos/node_modules
+gerenciamento-de-contextos/dist
+gerenciamento-de-contextos/.env
+gerenciamento-de-contextos/.env.*
+gerenciamento-de-contextos/build/
+gerenciamento-de-contextos/*.log
+gerenciamento-de-contextos/.DS_Store
+gerenciamento-de-contextos/Thumbs.db
+gerenciamento-de-contextos/*.tmp
+gerenciamento-de-contextos/*.swp
+gerenciamento-de-contextos/.vscode/
+gerenciamento-de-contextos/.idea/
 
