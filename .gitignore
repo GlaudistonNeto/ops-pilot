@@ -22,3 +22,16 @@ function-calling-e-tool-use/*.tmp
 function-calling-e-tool-use/*.swp
 function-calling-e-tool-use/.vscode/
 function-calling-e-tool-use/.idea/
+memoria-e-reflexao-em-agentes-autonomos/node_modules
+memoria-e-reflexao-em-agentes-autonomos/dist
+memoria-e-reflexao-em-agentes-autonomos/.env
+memoria-e-reflexao-em-agentes-autonomos/.env.*
+memoria-e-reflexao-em-agentes-autonomos/build/
+memoria-e-reflexao-em-agentes-autonomos/*.log
+memoria-e-reflexao-em-agentes-autonomos/.DS_Store
+memoria-e-reflexao-em-agentes-autonomos/Thumbs.db
+memoria-e-reflexao-em-agentes-autonomos/*.tmp
+memoria-e-reflexao-em-agentes-autonomos/*.swp
+memoria-e-reflexao-em-agentes-autonomos/.vscode/
+memoria-e-reflexao-em-agentes-autonomos/.idea/
+
