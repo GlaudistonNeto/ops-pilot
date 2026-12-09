@@ -1,19 +1,18 @@
-# Unidade 4 — Memória e Reflexão em Agentes Autônomos (pnpm)
+# Unidade 5 — Gerenciamento de Contextos
 
-O OpsPilot ganha **memória**: histórico persistente de conversa, memória semântica com embeddings locais e um refletor que destila aprendizados duráveis após cada resposta. Snapshot do commit `b63341d` ("memorias e script") — estado exato do fim da unidade.
+O OpsPilot aprende a **caber no contexto**: medir tokens por fonte, sumarizar histórico "em rolo" e montar o prompt com orçamento por seção em um ponto único. Snapshot do commit `b297569` ("corte de contextos") — estado exato do fim da unidade.
 
 ## O que é novo nesta unidade
 
-- **Spec `007-persistent-conversation`** — `src/store/sqlite-conversation-store.ts` (tabela `messages` no mesmo SQLite) + `src/chat/run-chat.ts` e `src/chat/compose-prompt.ts`: o `POST /chat` ganha `conversationId` e janela de mensagens recentes no prompt. *(O código chegou no snapshot da U3 por ter sido commitado junto; a matéria é desta unidade.)*
-- **Spec `008-semantic-memory`** — `src/memory/embeddings.ts` + `src/memory/memory-store.ts`: memória por `userId` com embeddings locais (`all-MiniLM-L6-v2` via `@huggingface/transformers`), `remember` com dedup por similaridade, `recall` top-k por produto escalar com threshold, `forget`; endpoint `POST /memories` e `userId` no `/chat`; `src/memory/chat-user-context.ts` injeta memórias no prompt.
-- **Spec `009-learning-reflector`** — `src/memory/learning-reflector.ts`: Reflection reusada como **loop de aprendizado** — pós-resposta, assíncrono, com saída estruturada (`{hasLearning, fact}`); evento `learning` no trace; `src/agents/system-prompt.ts`.
-- `scripts/conversa-longa.sh` — script de 30 turnos que "planta" uma decisão no histórico (usado como gancho para a U5).
+- **Spec `010-context-measurement`** — `src/context/tokens.ts` (estimativa chars/4 + usage real do LangChain); métricas `promptTokens` e `contextBreakdown` por fonte (system/memories/history/tools/message); evento `context` no trace.
+- **Spec `011-history-summarization`** — `src/chat/history-summarizer.ts` + tabela `conversation_summaries`: sumarização em rolo (resumo curto preservando decisões/fatos/pendências, mesclado ao anterior e refeito apenas quando mensagens saem da janela); evento `summarize` no trace.
+- **Spec `012-context-builder-budget`** — `src/context/context-builder.ts`: teto de tokens por seção via env `CONTEXT_BUDGET_*` (system intocável; resumo, janela e memórias cortados por prioridade) — o ponto único de montagem do contexto.
+- `src/context/conversa-longa.script.test.ts` + refinos no `scripts/conversa-longa.sh` (demonstração do context rot e da recuperação da decisão "freeze de deploys" após a sumarização).
 
 ## Diferenças em relação ao roteiro
 
-- `GET /memories` e `DELETE /memories` ficaram fora do escopo (corte já previsto no próprio plano).
-- O `scripts/conversa-longa.sh` estava roteirizado para a U5, mas entrou no commit desta unidade.
-- O refletor recebeu correções posteriores (commit "war room", durante a gravação das unidades finais) — presentes a partir da pasta 06.
+- O exercício de memória global × local (coluna `scope` user × shared + tool `remember_for_team`) ficou como exercício e **não** foi implementado (é retomado conceitualmente na U9).
+- A medição de tokens (spec 010) foi pedida direto ao agente, sem cerimônia completa de spec — a pasta `specs/010-context-measurement/` registra o que o Spec Kit gerou.
 
 ## Como rodar
 
@@ -21,6 +20,6 @@ O OpsPilot ganha **memória**: histórico persistente de conversa, memória sem�
 pnpm install
 cp .env.example .env
 pnpm run dev
-# na primeira execução, o modelo de embeddings é baixado localmente
+./scripts/conversa-longa.sh    # 30 turnos; observe contextBreakdown e o evento summarize
 pnpm test && pnpm run typecheck
 ```
