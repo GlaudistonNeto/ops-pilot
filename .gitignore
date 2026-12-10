@@ -69,4 +69,15 @@ observabilidade-e-limites-de-autonomia/*.tmp
 observabilidade-e-limites-de-autonomia/*.swp
 observabilidade-e-limites-de-autonomia/.vscode/
 observabilidade-e-limites-de-autonomia/.idea/
+observabilidade-e-limites-de-autonomia/dist
+projeto-pratico-opspilot-publicado/.env
+projeto-pratico-opspilot-publicado/.env.*
+projeto-pratico-opspilot-publicado/build/
+projeto-pratico-opspilot-publicado/*.log
+projeto-pratico-opspilot-publicado/.DS_Store
+projeto-pratico-opspilot-publicado/Thumbs.db
+projeto-pratico-opspilot-publicado/*.tmp
+projeto-pratico-opspilot-publicado/*.swp
+projeto-pratico-opspilot-publicado/.vscode/
+projeto-pratico-opspilot-publicado/.idea/
 
