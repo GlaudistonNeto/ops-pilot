@@ -46,4 +46,27 @@ gerenciamento-de-contextos/*.tmp
 gerenciamento-de-contextos/*.swp
 gerenciamento-de-contextos/.vscode/
 gerenciamento-de-contextos/.idea/
+gerenciamento-de-contextos/node_modules
+langgraph-e-workflows-complexos/dist
+langgraph-e-workflows-complexos/.env
+langgraph-e-workflows-complexos/.env.*
+langgraph-e-workflows-complexos/build/
+langgraph-e-workflows-complexos/*.log
+langgraph-e-workflows-complexos/.DS_Store
+langgraph-e-workflows-complexos/Thumbs.db
+langgraph-e-workflows-complexos/*.tmp
+langgraph-e-workflows-complexos/*.swp
+langgraph-e-workflows-complexos/.vscode/
+langgraph-e-workflows-complexos/.idea/
+observabilidade-e-limites-de-autonomia/dist
+observabilidade-e-limites-de-autonomia/.env
+observabilidade-e-limites-de-autonomia/.env.*
+observabilidade-e-limites-de-autonomia/build/
+observabilidade-e-limites-de-autonomia/*.log
+observabilidade-e-limites-de-autonomia/.DS_Store
+observabilidade-e-limites-de-autonomia/Thumbs.db
+observabilidade-e-limites-de-autonomia/*.tmp
+observabilidade-e-limites-de-autonomia/*.swp
+observabilidade-e-limites-de-autonomia/.vscode/
+observabilidade-e-limites-de-autonomia/.idea/
 
